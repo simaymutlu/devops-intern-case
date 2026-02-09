@@ -1,0 +1,28 @@
+
+services:
+  schema-server:
+    build: ./schema-server
+    ports:
+      - "5001:5001"
+    volumes:
+      - ./data/schemas:/data/schemas
+    restart: always
+
+  values-server:
+    build: ./values-server
+    ports:
+      - "5002:5002"
+    volumes:
+      - ./data/values:/data/values
+    restart: always
+
+  bot-server:
+    build: ./bot-server
+    ports:
+      - "5003:5003"
+    depends_on:
+      - schema-server
+      - values-server
+    restart: always
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

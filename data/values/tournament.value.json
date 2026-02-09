@@ -1,0 +1,9 @@
+{
+  "env": {
+    "GAME_NAME": "toyblast"
+  },
+  "resources": {
+    "cpu": 80,
+    "memory": "1024mb"
+  }
+}
